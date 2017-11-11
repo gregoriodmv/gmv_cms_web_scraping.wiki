@@ -1,4 +1,4 @@
-Gregorio de Miguel Vadillo
+**Gregorio de Miguel Vadillo**
 
 **Carlos Muñiz Solaz**
 
