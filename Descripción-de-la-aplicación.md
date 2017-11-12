@@ -134,9 +134,19 @@ El proceso es exáctamente el mismo que se realizó para seleccionar y hacer cli
 
 Al hacer click sobre el botón accedemos a la siguiente página:
 
-![Detalle del botón "Lista alfabética"](/images/aplicacion/ventana_listado_alimentos.png?raw=true)
+![Ventana listado alimentos](/images/aplicacion/ventana_listado_alimentos.png?raw=true)
 
-Por defecto esta página
+Por defecto esta página muestra una lista ordenada de los alimentos cuyo nombre comienza por la letra "A". Una posible aproximación sería obtener todos los alimentos que comienzan por "A", a continuación obtener todos los alimentos que comienzan por "B" y así consecutivamente. Sin embargo, la página nos proporciona la opción de visualizar todos los alimentos en una misma tabla a través del botón "Todos":
+
+![Detalle del botón "Todos"](/images/aplicacion/boton_todos.png?raw=true)
+
+Por tanto, se hace click sobre el botón "Todos". De nuevo, el proceso es exáctamente el mismo que para los botones anteriores, cambiando simplemente el selector css empleado para identificar el botón "Todos".
+
+Al pinchar en el botón aparece una tabla que contiene todos los alimentos de la base de datos de la página. Cada fila de la tabla se corresponde con un alimento. Los valores de "Id", "Nombre" y "Name" de cada alimentos son elementos "clickables" que nos llevan a la página que describe el alimento. El proceso de parseo se ha implementado de la siguiente forma: Se recorre la tabla y para cada fila, se obtiene el valor del campo "Nombre" a través de su identificador xpath (otro identificador de un elemento dentro de una página html). De esta forma extraemos el nombre del alimento y el link que nos permite acceder a la página con la descripción del alimento. Utilizando las herramientas de desarrollador de Firefox, determinamos que el xpath del elemento que representa el valor de "Nombre" para cada fila de la tabla tiene el siguiente formato:
+
+/html/body/div[1]/div/div[3]/div[2]/div[2]/table/tbody/tr[*num_fila*]/td[2]/a
+
+donde num_fila es el número de fila de la tabla a la que se corresponde dicho elemento. 
 
 
 
