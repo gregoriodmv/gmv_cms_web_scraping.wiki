@@ -1,4 +1,4 @@
-# Requisitos previos
+# 1. Requisitos previos
 
 Para la correcta ejecución de la aplicación se necesitan los siguientes elementos:
 
@@ -8,7 +8,7 @@ https://www.python.org/downloads/release/python-2711/
 
 * **Paquete Selenium**. Paquete utilizado para automatizar la interacción con un explorador web desde Python. Si el programa *pip* está instalado en el sistema, se puede instalar *selenium* ejecutando siguiente comando desde una shell:
 
-```{r chunk}
+```{r chunk_1_1}
 pip install -U selenium
 ```
 
@@ -24,7 +24,9 @@ El driver geckodriver v0.19.1 puede descargarse del siguiente enlace:
 
 https://github.com/mozilla/geckodriver/releases
 
-# Componentes de la aplicación.
+# 2. Componentes de la aplicación.
+
+A continuación se enumeran los archivos que forman la aplicación y una pequeña descripción de los componentes incluídos en cada archivo.
 
 La aplicación esta formada por los siguientes 3 ficheros:
 
@@ -52,9 +54,34 @@ La clase también dispone de los siguientes métodos:
 
 - ir_a_url. Navega hacia la url especificada por parámetro.
 
-- parsea_info_alimento. Esta rutina extrae la información referente a los componentes de un alimento desde la página que describe a dicho alimento. Para cada alimento, esta página tiene el siguiente aspecto:
+- parsea_info_alimento. Esta rutina extrae la información referente a los componentes de un alimento desde la página que describe a dicho alimento. 
 
-![Página descriptiva de un alimento]()
+- to_csv. Rutina que realiza el volcado de la información recogida durante el proceso de web scraping a un fichero .csv. 
+
+- parseo. Rutina que aglutina los pasos del proceso de parseo.
+
+* main.py. Pequeño script cuya ejecución permite realizar el proceso de parseo de la web.
+
+# 3. Funcionamiento de la aplicación.
+
+En esta sección se explican los pasos necesarios para ejecutar la aplicación y su funcionamiento de una forma más detallada. También se comentan los problemas encontrados y las distintas aproximaciones realizadas para solucionar dichos problemas.
+
+El primer paso para el funcionamiento de la aplicación es importar los elementos definidos en el fichero **alimentos_scraper.py**:
+
+```{r chunk_3_1}
+from alimentos_scraper import *
+```
+
+Esto nos permite crear un objeto de tipo *AlimentosScraper*. Creamos el objeto *scraper*:
+
+```{r chunk_3_2}
+scraper = AlimentosScraper()
+```
+
+Con 
+
+
+
 
 
 
