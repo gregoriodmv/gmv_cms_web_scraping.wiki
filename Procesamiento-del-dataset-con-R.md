@@ -16,4 +16,36 @@ colnames (alimentos) <- c("Nombre", "Alcohol (g)", "Energía total (kCal)", "Gra
 ```
 Si visualizamos el dataset, esto es lo que vemos:
 
+![](https://github.com/gregoriodmv/gmv_cms_web_scraping/blob/2017_11_09_web_scraping/images/procesamiento/initial_dataset.PNG?raw)
+
+## Procesamiento de la columna Energía Total
+La columna Energía Total presentaba varios problemas. En primer lugar, existían valores desconocidos o con un "-" para algunos registros.
+Esto se arreglo de la siguiente manera:
+```{r}
+alimentos$energía..total..kJ..kcal.. <- as.character (alimentos$energía..total..kJ..kcal..)
+alimentos$energía..total..kJ..kcal..[alimentos$energía..total..kJ..kcal.. == ""] <- "?(?)"
+alimentos$energía..total..kJ..kcal..[alimentos$energía..total..kJ..kcal.. == "-"] <- "?(?)"
+```
+Se substituyo temporalmente los valores desconocidos por "? (?)".
+
+A continuación nos quedamos solo con los valores de las *kCal* y descartamos los *kJoules*.
+```{r}
+alimentos$energía..total..kJ..kcal.. <- gsub("[\\(\\)]", "", regmatches(alimentos$energía..total..kJ..kcal.., gregexpr("\\(.*?\\)", alimentos$energía..total..kJ..kcal..)))
+alimentos$energía..total..kJ..kcal..[alimentos$energía..total..kJ..kcal.. == "?"] <- "NA"
+```
+También volvemos a substituir la "?" por NA.
+
+## Remplazamos los valores desconocidos por NA 
+A continuación remplazamos todos los valores vacíos, con "-" por NA. También aprovechamos para asignar un valor centinela a la cadena de texto "traza". Traza significa que existe un valor muy pequeño del componente en el alimento. Hemos substituido la cadena "traza" por el valor 0.0000000001.
+
+```{r}
+alimentos <- as.data.frame(lapply(alimentos, function(y) gsub("traza", "0.0000000001", y)))
+alimentos <- as.data.frame(lapply(alimentos, function(y) gsub("-", "NA", y)))
+is.na(alimentos) <- alimentos == "" 
+```
+## Remplazamos el delimitador numérico por coma 
+```{r}
+alimentos <- as.data.frame(lapply(alimentos, function(y) as.character(y)))
+alimentos <- as.data.frame(lapply(alimentos, function(y) gsub("\\.", "\\,", y)))
+```
 
