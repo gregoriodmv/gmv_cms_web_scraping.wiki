@@ -47,4 +47,12 @@ is.na(alimentos) <- alimentos == ""
 alimentos <- as.data.frame(lapply(alimentos, function(y) as.character(y)))
 alimentos <- as.data.frame(lapply(alimentos, function(y) gsub("\\.", "\\,", y)))
 ```
+## Dataset procesado
+El resultado del dataset procesado es el siguiente:
+![](https://github.com/gregoriodmv/gmv_cms_web_scraping/blob/2017_11_09_web_scraping/images/procesamiento/dataset_processed.PNG?raw)
 
+## Guardamos el dataset 
+El último paso, es guardar el dataset procesado en un fichero:
+```{r}
+write.csv2 (alimentos, "alimentos_procesado.csv")
+```
