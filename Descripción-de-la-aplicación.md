@@ -269,10 +269,6 @@ if csvfile:
     csvfile.close()
 ```
 
-# 4. 
-
-
-
 
 
 
