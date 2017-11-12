@@ -144,10 +144,11 @@ Por tanto, se hace click sobre el botón "Todos". De nuevo, el proceso es exáct
 
 Al pinchar en el botón aparece una tabla que contiene todos los alimentos de la base de datos de la página. Cada fila de la tabla se corresponde con un alimento. Los valores de "Id", "Nombre" y "Name" de cada alimentos son elementos "clickables" que nos llevan a la página que describe el alimento. El proceso de parseo se ha implementado de la siguiente forma: Se recorre la tabla y para cada fila, se obtiene el valor del campo "Nombre" a través de su identificador xpath (otro identificador de un elemento dentro de una página html). De esta forma extraemos el nombre del alimento y el link que nos permite acceder a la página con la descripción del alimento. Utilizando las herramientas de desarrollador de Firefox, determinamos que el xpath del elemento que representa el valor de "Nombre" para cada fila de la tabla tiene el siguiente formato:
 
-/html/body/div[1]/div/div[3]/div[2]/div[2]/table/tbody/tr[*num_fila*]/td[2]/a
+**/html/body/div[1]/div/div[3]/div[2]/div[2]/table/tbody/tr[*num_fila*]/td[2]/a**
 
-donde num_fila es el número de fila de la tabla a la que se corresponde dicho elemento. 
+donde num_fila es el número de fila de la tabla a la que se corresponde dicho elemento. Inspeccionando la tabla, comprobamos que el primer alimento está en la fila 2 de la tabla y el último está en la fila 950 (Por ello el atributo *inicio_parseo* se inicializa a 2 al crear el objeto AlimentosScraper).
 
+El siguiente fragmento de código 
 
 
 
