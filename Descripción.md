@@ -1,1 +1,0 @@
-Creación de la página de descripción del proyecto.
