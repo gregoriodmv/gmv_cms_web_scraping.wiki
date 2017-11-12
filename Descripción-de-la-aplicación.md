@@ -78,7 +78,73 @@ Esto nos permite crear un objeto de tipo *AlimentosScraper*. Creamos el objeto *
 scraper = AlimentosScraper()
 ```
 
-Con 
+Al crear el objeto, estamos indicando de forma implícita que la url sobre la que se va a realizar el proceso de web scraping es http://www.bedca.net/bdpub/index.php. También se inicializa la lista de alimento a una lista vacía y se indica que el proceso de parseo se inicie en el elemento 2 (Esto se explicará más adelante).
+
+Para iniciar el proceso de parseo, simplemente invocamos la rutina *parseo* del objeto *scraper*:
+
+```{r chunk_3_3}
+ret = scraper.parseo()
+```
+
+La rutina devuelve *True* si el proceso de parseo ha terminado correctamenteo o *False* en otro caso. Se asigna el retorno de la rutina a la variable **ret** para determinar que hacer en caso del resultado del proceso.
+
+El proceso de parseo se inicia con la creación de una instancia del navegador con el que Python va a interactuar para navegar a través de la página. De esto se encarga la rutina *start_browser* de la clase AlimentosScraper:
+
+```{r chunk_3_4}
+self.start_browser()
+```
+Una vez que tenemos la instancia creada, le indicamos que navegue hasta la página desde la que se inicia el proceso de parseo: http://www.bedca.net/bdpub/index.php
+
+La página tiene el siguiente aspecto:
+
+![Página inicial](/images/aplicacion/index.png?raw=true)
+
+En contenido de la página es renderizado de forma dinámica utilizando Javascript. Es por ello que necesitamos que la aplicación interactúe con un navegador para poder movernos por los distintas secciones de la página. 
+
+Desde este punto, necesitamos que el navegador haga click en el botón "Consulta", sitado en la esquina superior derecha de la pantalla:
+
+![Detalle del botón "Consulta"](/images/aplicacion/boton_consulta.png?raw=true)
+
+Esto se realiza a través del siguiente fragmento de código:
+
+```{r chunk_3_5}
+        button = self.browser.find_element_by_css_selector('div.link:nth-child(4) > a:nth-child(1)')
+        if not button:
+            print "El boton 'Consulta' no existe. Se cancela el proceso"
+            return False
+
+        button.click()
+```
+
+Cada elemento html representado en la página tiene una serie de códigos que permiten su identificación. Uno de ellos es el selector CSS. Utilizando las herramientas de desarrolador proporcionadas por los navegadores actuales podemos obtener de forma sencilla estos identificadores. En nuestro caso el selector CSS:
+
+![Como obtener el selector CSS desde el inspector de Firefox](/images/aplicacion/selector_css.png?raw=true)
+
+Una vez que sabemos como identicar el botón, usamos la rutina *find_element_by_css_selector* del driver de Firefox para que busque el botón y nos lo devuelva en la variable *button*. Si el botón se ha podido obtener, se simula el click sobre el usando la rutina *click()*.
+
+Al pinchar sobre "Consulta" se accede a la siguiente página:
+
+![Ventana "Consulta"](/images/aplicacion/ventana_consulta.png?raw=true)
+
+En este caso nos interesa acceder a la lista alfabética de alimentos, por lo que realizamos click sobre el botón "Lista alfabética":
+
+![Detalle del botón "Lista alfabética"](/images/aplicacion/boton_lista.png?raw=true)
+
+El proceso es exáctamente el mismo que se realizó para seleccionar y hacer click en el botón "Consulta", pero usando el selector ccs propio del botón "Lista alfabética".
+
+Al hacer click sobre el botón accedemos a la siguiente página:
+
+![Detalle del botón "Lista alfabética"](/images/aplicacion/ventana_listado_alimentos.png?raw=true)
+
+Por defecto esta página
+
+
+
+
+
+
+
+
 
 
 
