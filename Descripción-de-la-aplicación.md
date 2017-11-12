@@ -99,6 +99,8 @@ La página tiene el siguiente aspecto:
 
 ![Página inicial](../images/aplicacion/index.png)
 
+[[gregoriodmv/gmv_cms_web_scraping/images/aplicacion/index.png]]
+
 En contenido de la página es renderizado de forma dinámica utilizando Javascript. Es por ello que necesitamos que la aplicación interactúe con un navegador para poder movernos por los distintas secciones de la página. 
 
 Desde este punto, necesitamos que el navegador haga click en el botón "Consulta", sitado en la esquina superior derecha de la pantalla:
