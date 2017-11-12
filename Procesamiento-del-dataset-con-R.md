@@ -22,16 +22,16 @@ Si visualizamos el dataset, esto es lo que vemos:
 La columna Energía Total presentaba varios problemas. En primer lugar, existían valores desconocidos o con un "-" para algunos registros.
 Esto se arreglo de la siguiente manera:
 ```{r}
-alimentos$energía..total..kJ..kcal.. <- as.character (alimentos$energía..total..kJ..kcal..)
-alimentos$energía..total..kJ..kcal..[alimentos$energía..total..kJ..kcal.. == ""] <- "?(?)"
-alimentos$energía..total..kJ..kcal..[alimentos$energía..total..kJ..kcal.. == "-"] <- "?(?)"
+alimentos$"Energía total (kCal)" <- as.character (alimentos$"Energía total (kCal)")
+alimentos$"Energía total (kCal)"[alimentos$"Energía total (kCal)" == ""] <- "?(?)"
+alimentos$"Energía total (kCal)"[alimentos$"Energía total (kCal)" == "-"] <- "?(?)"
 ```
 Se substituyo temporalmente los valores desconocidos por "? (?)".
 
 A continuación nos quedamos solo con los valores de las *kCal* y descartamos los *kJoules*.
 ```{r}
-alimentos$energía..total..kJ..kcal.. <- gsub("[\\(\\)]", "", regmatches(alimentos$energía..total..kJ..kcal.., gregexpr("\\(.*?\\)", alimentos$energía..total..kJ..kcal..)))
-alimentos$energía..total..kJ..kcal..[alimentos$energía..total..kJ..kcal.. == "?"] <- "NA"
+alimentos$"Energía total (kCal)" <- gsub("[\\(\\)]", "", regmatches(alimentos$"Energía total (kCal)", gregexpr("\\(.*?\\)", alimentos$"Energía total (kCal)")))
+alimentos$"Energía total (kCal)"[alimentos$"Energía total (kCal)" == "?"] <- "NA"
 ```
 También volvemos a substituir la "?" por NA.
 
