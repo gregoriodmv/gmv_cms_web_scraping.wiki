@@ -97,7 +97,7 @@ Una vez que tenemos la instancia creada, le indicamos que navegue hasta la pági
 
 La página tiene el siguiente aspecto:
 
-![Página inicial](/images/aplicacion/index.png?raw=true)
+![Página inicial](/images/aplicacion/index.png)
 
 En contenido de la página es renderizado de forma dinámica utilizando Javascript. Es por ello que necesitamos que la aplicación interactúe con un navegador para poder movernos por los distintas secciones de la página. 
 
