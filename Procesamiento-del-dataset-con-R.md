@@ -27,7 +27,8 @@ alimentos$"Energía total (kCal)"[alimentos$"Energía total (kCal)" == "-"] <- "
 ```
 Se substituyo temporalmente los valores desconocidos por "? (?)".
 
-A continuación nos quedamos solo con los valores de las *kCal* y descartamos los *kJoules*.
+A continuación nos quedamos solo con los valores de las *kCal* y descartamos los *kJulios*. 
+**Nota:** A partir de las kCalorias es es posible obtener los kJulios.
 ```{r}
 alimentos$"Energía total (kCal)" <- gsub("[\\(\\)]", "", regmatches(alimentos$"Energía total (kCal)", gregexpr("\\(.*?\\)", alimentos$"Energía total (kCal)")))
 alimentos$"Energía total (kCal)"[alimentos$"Energía total (kCal)" == "?"] <- "NA"
