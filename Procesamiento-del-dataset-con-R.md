@@ -15,7 +15,7 @@ colnames (alimentos) <- c("Nombre", "Alcohol (g)", "Energía total (kCal)", "Gra
 ```
 Si visualizamos el dataset, esto es lo que vemos:
 
-![](https://github.com/gregoriodmv/gmv_cms_web_scraping/blob/2017_11_09_web_scraping/images/procesamiento/initial_dataset.PNG?raw)
+![Dataset inicial](https://github.com/gregoriodmv/gmv_cms_web_scraping/blob/master/images/procesamiento/initial_dataset.PNG)
 
 ## Procesamiento de la columna Energía Total
 La columna Energía Total presentaba varios problemas. En primer lugar, existían valores desconocidos o con un "-" para algunos registros.
@@ -50,7 +50,7 @@ alimentos <- as.data.frame(lapply(alimentos, function(y) gsub("\\.", "\\,", y)))
 ```
 ## Dataset procesado
 El resultado del dataset procesado es el siguiente:
-![](https://github.com/gregoriodmv/gmv_cms_web_scraping/blob/2017_11_09_web_scraping/images/procesamiento/dataset_processed.PNG?raw)
+![Dataset procesado](https://github.com/gregoriodmv/gmv_cms_web_scraping/blob/master/images/procesamiento/dataset_processed.PNG)
 
 ## Guardamos el dataset 
 El último paso, es guardar el dataset procesado en un fichero:
