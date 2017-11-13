@@ -30,37 +30,37 @@ A continuación se enumeran los archivos que forman la aplicación y una pequeñ
 
 La aplicación esta formada por los siguientes 3 ficheros:
 
-* alimento.py. Este archivo define la clase Alimento, que representa un alimento del mundo real. Cualquier alimento está definido por su nombre, con el cual identificamos al alimento de forma única, y por un conjunto de nutrientes que están presentes en dicho alimento. Por tanto, la clase Alimento dispone de un atributo para almacenar el nombre del alimento y un atributo que almacena una lista con los nutrientes o componentes del alimento. Cada componente del alimento se caracteriza por tener un nombre, que lo identifica de forma única, una unidad de representación y un valor. Así pues, un componente se representa en Python en forma de un diccionario con el siguiente formato:
+* **alimento.py**. Este archivo define la clase Alimento, que representa un alimento del mundo real. Cualquier alimento está definido por su nombre, con el cual identificamos al alimento de forma única, y por un conjunto de nutrientes que están presentes en dicho alimento. Por tanto, la clase Alimento dispone de un atributo para almacenar el nombre del alimento y un atributo que almacena una lista con los nutrientes o componentes del alimento. Cada componente del alimento se caracteriza por tener un nombre, que lo identifica de forma única, una unidad de representación y un valor. Así pues, un componente se representa en Python en forma de un diccionario con el siguiente formato:
 
 { nombre: "nombre" , unidad: "unidad", valor: "valor"}
 
-* alimento_scraper.py. Este archivo define la clase AlimentoScraper. Esta clase encapsula la tarea de web scraping de la web de alimentos. Tiene los siguientes atributos:
+* **alimento_scraper.py**. Este archivo define la clase AlimentoScraper. Esta clase encapsula la tarea de web scraping de la web de alimentos. Tiene los siguientes atributos:
 
-- url. La url base desde la que se inicia el proceso de parseo. En nuestro caso es fija y es la siguiente:
+*url*. La url base desde la que se inicia el proceso de parseo. En nuestro caso es fija y es la siguiente:
 
 http://www.bedca.net/bdpub/index.php
 
-- alimentos. Una lista de objetos Alimento donde se van almacenando los alimentos parseados.
+*alimentos*. Una lista de objetos Alimento donde se van almacenando los alimentos parseados.
 
-- inicio_parseo. Indica el elemento desde el cual se va a empezar a realizar el paseo. Se incluyó como medida para poder reanudar el proceso ante un fallo. Se va actualizando según se va realizando el proceso de parseo, de forma que si se produce un fallo, se puede reanudar el proceso desde el elemento que marque su contenido.
+*inicio_parseo*. Indica el elemento desde el cual se va a empezar a realizar el paseo. Se incluyó como medida para poder reanudar el proceso ante un fallo. Se va actualizando según se va realizando el proceso de parseo, de forma que si se produce un fallo, se puede reanudar el proceso desde el elemento que marque su contenido.
 
-- browser. Instancia del driver para la interacción entre la aplicación y el explorador. 
+*browser*. Instancia del driver para la interacción entre la aplicación y el explorador. 
 
 La clase también dispone de los siguientes métodos:
 
-- start_browser. Crea la instancia del navegador Firefox.
+*start_browser*. Crea la instancia del navegador Firefox.
 
-- close_browaser. Cierra el navegador una vez terminado el proceso.
+*close_browser*. Cierra el navegador una vez terminado el proceso.
 
-- ir_a_url. Navega hacia la url especificada por parámetro.
+*ir_a_url*. Navega hacia la url especificada por parámetro.
 
-- parsea_info_alimento. Esta rutina extrae la información referente a los componentes de un alimento desde la página que describe a dicho alimento. 
+*parsea_info_alimento*. Esta rutina extrae la información referente a los componentes de un alimento desde la página que describe a dicho alimento. 
 
-- to_csv. Rutina que realiza el volcado de la información recogida durante el proceso de web scraping a un fichero .csv. 
+*to_csv*. Rutina que realiza el volcado de la información recogida durante el proceso de web scraping a un fichero .csv. 
 
-- parseo. Rutina que aglutina los pasos del proceso de parseo.
+*parseo*. Rutina que aglutina los pasos del proceso de parseo.
 
-* main.py. Pequeño script cuya ejecución permite realizar el proceso de parseo de la web.
+* **main.py**. Pequeño script cuya ejecución permite realizar el proceso de parseo de la web.
 
 # 3. Funcionamiento de la aplicación.
 
