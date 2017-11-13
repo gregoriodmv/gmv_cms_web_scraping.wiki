@@ -97,13 +97,13 @@ Una vez que tenemos la instancia creada, le indicamos que navegue hasta la pági
 
 La página tiene el siguiente aspecto:
 
-![Página inicial](https://github.com/gregoriodmv/gmv_cms_web_scraping/raw/2017_11_09_web_scraping/images/aplicacion/index.png)
+![Página inicial](https://github.com/gregoriodmv/gmv_cms_web_scraping/blob/master/images/aplicacion/index.png)
 
 En contenido de la página es renderizado de forma dinámica utilizando Javascript. Es por ello que necesitamos que la aplicación interactúe con un navegador para poder movernos por los distintas secciones de la página. 
 
 Desde este punto, necesitamos que el navegador haga click en el botón "Consulta", sitado en la esquina superior derecha de la pantalla:
 
-![Detalle del botón "Consulta"](https://github.com/gregoriodmv/gmv_cms_web_scraping/raw/2017_11_09_web_scraping/images/aplicacion/boton_consulta.png)
+![Detalle del botón "Consulta"](https://github.com/gregoriodmv/gmv_cms_web_scraping/blob/master/images/aplicacion/boton_consulta.png)
 
 Esto se realiza a través del siguiente fragmento de código:
 
@@ -118,27 +118,27 @@ Esto se realiza a través del siguiente fragmento de código:
 
 Cada elemento html representado en la página tiene una serie de códigos que permiten su identificación. Uno de ellos es el selector CSS. Utilizando las herramientas de desarrolador proporcionadas por los navegadores actuales podemos obtener de forma sencilla estos identificadores. En nuestro caso el selector CSS:
 
-![Como obtener el selector CSS desde el inspector de Firefox](https://github.com/gregoriodmv/gmv_cms_web_scraping/raw/2017_11_09_web_scraping/images/aplicacion/selector_css.png)
+![Como obtener el selector CSS desde el inspector de Firefox](https://github.com/gregoriodmv/gmv_cms_web_scraping/blob/master/images/aplicacion/selector_css.png)
 
 Una vez que sabemos como identicar el botón, usamos la rutina *find_element_by_css_selector* del driver de Firefox para que busque el botón y nos lo devuelva en la variable *button*. Si el botón se ha podido obtener, se simula el click sobre el usando la rutina *click()*.
 
 Al pinchar sobre "Consulta" se accede a la siguiente página:
 
-![Ventana "Consulta"](https://github.com/gregoriodmv/gmv_cms_web_scraping/raw/2017_11_09_web_scraping/images/aplicacion/ventana_consulta.png)
+![Ventana "Consulta"](https://github.com/gregoriodmv/gmv_cms_web_scraping/blob/master/images/aplicacion/ventana_consulta.png)
 
 En este caso nos interesa acceder a la lista alfabética de alimentos, por lo que realizamos click sobre el botón "Lista alfabética":
 
-![Detalle del botón "Lista alfabética"](https://github.com/gregoriodmv/gmv_cms_web_scraping/raw/2017_11_09_web_scraping/images/aplicacion/boton_lista.png)
+![Detalle del botón "Lista alfabética"](https://github.com/gregoriodmv/gmv_cms_web_scraping/blob/master/images/aplicacion/boton_lista.png)
 
 El proceso es exáctamente el mismo que se realizó para seleccionar y hacer click en el botón "Consulta", pero usando el selector ccs propio del botón "Lista alfabética".
 
 Al hacer click sobre el botón accedemos a la siguiente página:
 
-![Ventana listado alimentos](https://github.com/gregoriodmv/gmv_cms_web_scraping/raw/2017_11_09_web_scraping/images/aplicacion/ventana_listado_alimentos.png)
+![Ventana listado alimentos](https://github.com/gregoriodmv/gmv_cms_web_scraping/blob/master/images/aplicacion/ventana_listado_alimentos.png)
 
 Por defecto esta página muestra una lista ordenada de los alimentos cuyo nombre comienza por la letra "A". Una posible aproximación sería obtener todos los alimentos que comienzan por "A", a continuación obtener todos los alimentos que comienzan por "B" y así consecutivamente. Sin embargo, la página nos proporciona la opción de visualizar todos los alimentos en una misma tabla a través del botón "Todos":
 
-![Detalle del botón "Todos"](https://github.com/gregoriodmv/gmv_cms_web_scraping/raw/2017_11_09_web_scraping/images/aplicacion/boton_todos.png)
+![Detalle del botón "Todos"](https://github.com/gregoriodmv/gmv_cms_web_scraping/blob/master/images/aplicacion/boton_todos.png)
 
 Por tanto, se hace click sobre el botón "Todos". De nuevo, el proceso es exáctamente el mismo que para los botones anteriores, cambiando simplemente el selector css empleado para identificar el botón "Todos".
 
@@ -167,7 +167,7 @@ elemento.click()
 ```
 Esto hace que el navegador acceda a la página con la información del alimento. La página tiene el siguiente aspecto:
 
-![Página descripción alimento](https://github.com/gregoriodmv/gmv_cms_web_scraping/raw/2017_11_09_web_scraping/images/aplicacion/descripcion_alimento.png)
+![Página descripción alimento](https://github.com/gregoriodmv/gmv_cms_web_scraping/blob/master/images/aplicacion/descripcion_alimento.png)
 
 El parseo de esta página se realiza a través de la rutina *parsea_info_alimento*:
 
@@ -209,7 +209,7 @@ self.alimentos.append(Alimento(nombre, componentes))
 
 A continuación, hacemos que navegador vuelva a la página anterior con el listado de los alimentos. Para ello obtenemos el botón "Consulta anterior":
 
-![Detalle del botón "Listado anterior"](https://github.com/gregoriodmv/gmv_cms_web_scraping/raw/2017_11_09_web_scraping/images/aplicacion/boton_listado_anterior.png)
+![Detalle del botón "Listado anterior"](https://github.com/gregoriodmv/gmv_cms_web_scraping/blob/master/images/aplicacion/boton_listado_anterior.png)
 
 y hacemos click sobre el:
 
